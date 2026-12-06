@@ -1,6 +1,6 @@
 {
   "name": "abuzaid-mailcraft",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "type": "module",
   "description": "Escaped HTML and plain-text transactional email templates with RTL support",
@@ -10,5 +10,6 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "license": "Apache-2.0"
 }
