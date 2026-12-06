@@ -1,6 +1,6 @@
 {
   "name": "abuzaid-mailcraft",
-  "version": "0.1.0-alpha.3",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Escaped HTML and plain-text transactional email templates with RTL support",
