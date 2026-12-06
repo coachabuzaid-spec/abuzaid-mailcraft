@@ -1,6 +1,6 @@
 {
   "name": "abuzaid-mailcraft",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": true,
   "type": "module",
   "description": "Escaped HTML and plain-text transactional email templates with RTL support",
@@ -11,5 +11,17 @@
   "engines": {
     "node": ">=20"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "files": [
+    "src",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coachabuzaid-spec/abuzaid-mailcraft.git"
+  },
+  "homepage": "https://github.com/coachabuzaid-spec/abuzaid-mailcraft#readme",
+  "bugs": {
+    "url": "https://github.com/coachabuzaid-spec/abuzaid-mailcraft/issues"
+  }
 }

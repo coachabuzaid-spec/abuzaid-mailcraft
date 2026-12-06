@@ -12,3 +12,6 @@ Apache-2.0; see LICENSE and NOTICE. Brand names and logos are not licensed for i
 
 ## Status
 Early experimental source preview, no package registry publication. Actual email-client rendering and accessibility review remain outstanding. No guarantees are made.
+
+## Alpha.3 changes
+Rejects sparse content arrays and extends URL credential rejection, HTML escaping and RTL regression tests. Email-client rendering is not yet verified.
