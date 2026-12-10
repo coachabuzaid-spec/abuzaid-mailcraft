@@ -8,3 +8,5 @@ Rejects sparse content arrays and extends URL credential rejection, HTML escapin
 
 ## 0.1.0-alpha.2
 Initial public preview.
+
+## 1.1.0-beta.1 - Additive API and regression tests; stable release preserved.

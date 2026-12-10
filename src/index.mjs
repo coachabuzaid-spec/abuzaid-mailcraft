@@ -1,3 +1,15 @@
 export function escapeHtml(x){if(typeof x!=='string')throw new TypeError('text required');return x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 function safeUrl(value){if(typeof value!=='string')throw new TypeError('URL required');const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password)throw new RangeError('HTTPS without credentials required');return u.href}
 export function renderEmail({brand,heading,paragraphs,cta,lang='en'}){if(!['en','ar'].includes(lang)||typeof brand!=='string'||!brand.trim()||typeof heading!=='string'||!heading.trim()||!Array.isArray(paragraphs)||!Array.from(paragraphs).every(p=>typeof p==='string'))throw new TypeError('invalid email input');const dir=lang==='ar'?'rtl':'ltr';const url=cta?safeUrl(cta.url):null;if(cta&&(typeof cta.label!=='string'||!cta.label.trim()))throw new TypeError('CTA label required');const link=cta?'<p><a style="color:#24212b;background:#d6c5a3;padding:12px 18px;display:inline-block;border-radius:6px" href="'+escapeHtml(url)+'">'+escapeHtml(cta.label)+'</a></p>':'';const html='<!doctype html><html lang="'+lang+'" dir="'+dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#f8f7fa;color:#24212b;font-family:Arial,sans-serif"><table role="presentation" width="100%"><tr><td align="center"><table role="presentation" width="100%" style="max-width:600px;background:#fff"><tr><td style="padding:24px;background:#24212b;color:#fff">'+escapeHtml(brand)+'</td></tr><tr><td style="padding:24px"><h1>'+escapeHtml(heading)+'</h1>'+paragraphs.map(p=>'<p>'+escapeHtml(p)+'</p>').join('')+link+'</td></tr></table></td></tr></table></body></html>';return {html,text:[brand,heading,...paragraphs,...(cta?[cta.label+': '+url]:[])].join('\n\n')}}
+
+
+// Strict opt-in CTA origin policy and bounded message metadata.
+// A caller-supplied allowlist is configuration, not proof of ownership.
+export function renderVerifiedEmail(input,{allowedOrigins}={}){
+ if(!input||typeof input!=='object'||!Array.isArray(allowedOrigins)||allowedOrigins.length<1||allowedOrigins.length>100)throw new TypeError('explicit allowed origins required');
+ const origins=Array.from(allowedOrigins,x=>{if(typeof x!=='string')throw new TypeError('origin required');const u=new URL(safeUrl(x));if(u.href!==u.origin+'/')throw new RangeError('origin only');return u.origin;});
+ const bounded=(s,n)=>typeof s==='string'&&s.length>0&&s.length<=n&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s);
+ if(!bounded(input.brand,120)||!bounded(input.heading,200)||!Array.isArray(input.paragraphs)||input.paragraphs.length>30||!Array.from(input.paragraphs).every(p=>bounded(p,4000)))throw new TypeError('bounded email content required');
+ if(input.cta){const u=new URL(safeUrl(input.cta.url));if(!origins.includes(u.origin)||!bounded(input.cta.label,100)||u.href.length>2048)throw new RangeError('CTA rejected by origin or length policy');}
+ return renderEmail(input);
+}

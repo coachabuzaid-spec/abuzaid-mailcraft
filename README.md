@@ -26,3 +26,5 @@ Registry publication is separate and not yet confirmed.
 
 ## Alpha.3 changes
 Rejects sparse content arrays and extends URL credential rejection, HTML escaping and RTL regression tests. Actual email-client rendering is not yet verified; 24 browser rendering cases passed.
+
+## 1.1.0-beta.1: renderVerifiedEmail. Opt-in exact HTTPS origin allowlist for CTAs and bounded message content. Reject lookalike hosts and alternate ports. Preserves escaped HTML, plain text and RTL support. Does not verify domain ownership, redirects, recipient identity or delivery; does not send messages.
